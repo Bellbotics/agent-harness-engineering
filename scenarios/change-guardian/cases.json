@@ -1,0 +1,32 @@
+{
+  "title": "Change Guardian",
+  "lesson": "Compare ID length with receiver capacity before a sandbox write.",
+  "labels": [
+    "Proposed ID",
+    "Receiver limit"
+  ],
+  "unit": "characters",
+  "cases": [
+    [
+      "CHG-101",
+      "Contact updates",
+      "Veteran correspondence",
+      13,
+      12
+    ],
+    [
+      "CHG-102",
+      "Enrollment notifications",
+      "Benefit notices",
+      14,
+      12
+    ],
+    [
+      "CHG-103",
+      "Revised receiver",
+      "Benefit notices",
+      14,
+      16
+    ]
+  ]
+}

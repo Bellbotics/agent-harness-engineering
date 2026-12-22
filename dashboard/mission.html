@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="demo" content="TOKEN_HERE" />
+    <title>AI Guardian | Mission protection</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/mission.css" />
+    <script defer src="/mission.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="logo">
+          <svg
+            viewBox="0 0 36 42"
+            width="33"
+            fill="none"
+            stroke-linejoin="round"
+            stroke-width="2.7"
+          >
+            <path d="M18 2L33 8V21Q32 32 18 40Q4 32 3 21V8Z" stroke="#60e6d0" />
+            <path d="M8 24L18 9L28 24H22L18 18L14 24H8Z" stroke="white" />
+          </svg>
+          AI Guardian <sup>V3</sup>
+        </div>
+        <nav>
+          <button data-tab="0">Mission overview</button
+          ><button data-tab="1">Memory</button
+          ><button data-tab="2">Guardrails</button
+          ><button data-tab="3">Decision log</button>
+        </nav>
+        <div class="tools">
+          <a href="/lab">Harness lab ↗</a
+          ><button
+            title="Toggle full screen"
+            aria-label="Toggle full screen"
+            data-op="full"
+          >
+            ⛶
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="notice" role="status" hidden></div>
+      <div id="content"></div>
+      <footer>
+        <span>Bellbotics · Synthetic demonstration · No VA connection</span
+        ><button data-op="reset">Reset mission</button>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form id="form">
+        <div class="row">
+          <h2 id="modalTitle"></h2>
+          <button type="button" aria-label="Close" data-op="close">✕</button>
+        </div>
+        <div id="fields"></div>
+        <div class="row end">
+          <button type="button" data-op="close">Cancel</button
+          ><button id="submit" class="primary">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

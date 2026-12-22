@@ -1,0 +1,90 @@
+{
+  "id": "SIM-042",
+  "finding": "Critical operating system update",
+  "release": "Runtime 4.2",
+  "hosts": [
+    "RX-A",
+    "RX-B",
+    "RX-C",
+    "RX-D"
+  ],
+  "first": {
+    "id": "CHG-401",
+    "name": "Health record exchange",
+    "sends": 2,
+    "accepts": [
+      1
+    ],
+    "scope": "clinical-message-contract"
+  },
+  "second": {
+    "id": "CHG-402",
+    "name": "Care coordination",
+    "sends": 2,
+    "accepts": [
+      1
+    ],
+    "scope": "clinical-message-contract"
+  },
+  "revised": {
+    "id": "CHG-403",
+    "name": "Care coordination",
+    "sends": 2,
+    "accepts": [
+      1,
+      2
+    ],
+    "scope": "clinical-message-contract"
+  },
+  "services": [
+    {
+      "name": "Medication history",
+      "description": "Clinicians may see an older medication list.",
+      "volume": 240
+    },
+    {
+      "name": "Allergy updates",
+      "description": "A new allergy may reach a care team late.",
+      "volume": 96
+    },
+    {
+      "name": "Clinical summaries",
+      "description": "Recent notes may be missing at handoff.",
+      "volume": 144
+    }
+  ],
+  "history": [
+    {
+      "id": "INC-214",
+      "days": 180,
+      "minutes": 24,
+      "tags": "runtime update connector exchange message compatibility",
+      "summary": "An OS update changed the message format. The exchange stayed online but rejected incoming records."
+    },
+    {
+      "id": "INC-309",
+      "days": 66,
+      "minutes": 12,
+      "tags": "storage backup retention volume capacity",
+      "summary": "Archive storage exceeded its daily quota."
+    },
+    {
+      "id": "INC-416",
+      "days": 19,
+      "minutes": 17,
+      "tags": "certificate renewal client trust",
+      "summary": "Expired trust material interrupted a test service."
+    }
+  ],
+  "required": [
+    "Startup",
+    "Rollback",
+    "Message compatibility"
+  ],
+  "supplied": [
+    "Startup",
+    "Rollback"
+  ],
+  "test_minutes": 35,
+  "triage_minutes": 15
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Guardian · Agent harness lab</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="demo" content="TOKEN_HERE" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg
+          width="35"
+          height="40"
+          viewBox="0 0 36 40"
+          fill="none"
+          stroke="#42dec9"
+          stroke-width="3"
+        >
+          <path
+            d="M4 12L18 4L32 12V27L18 36L4 27V12ZM4 12L18 21L32 12M18 21V36M11 8L25 17V26"
+          />
+        </svg>
+        <div>AI Guardian<small>Bellbotics</small></div>
+      </div>
+      <small>Workspace</small>
+      <nav id="nav"></nav>
+      <div class="bottom">
+        <small>Environment</small>
+        <p><i></i> Local sandbox</p>
+        <div id="mode"></div>
+        <div id="lock"></div>
+      </div>
+    </aside>
+    <div class="page">
+      <header>
+        <div>
+          <a href="/">← Mission</a> · <b>Harness lab</b><span class="divider"> / </span
+          ><span id="section">Mission control</span>
+        </div>
+        <div class="actions">
+          <span class="pill">Synthetic data</span
+          ><select aria-label="Scenario" id="scenario">
+            <option value="change-guardian">Change Guardian</option>
+            <option value="cve-management">CVE Management</option>
+            <option value="incident-commander">
+              Incident Commander
+            </option></select
+          ><button
+            id="present"
+            aria-label="Toggle full screen"
+            title="Full screen"
+          >
+            ⛶</button
+          ><button
+            id="reset"
+            title="Reset this scenario"
+            aria-label="Reset this scenario"
+          >
+            ↻
+          </button>
+        </div>
+      </header>
+      <main>
+        <div id="notice" role="status" hidden></div>
+        <div id="view"></div>
+        <footer>
+          Local demonstration · Fictional services and records · No production
+          connection
+        </footer>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <form id="form">
+        <h2 id="dialogTitle"></h2>
+        <div id="prompt"></div>
+        <div class="actions">
+          <button type="button" id="close">Cancel</button
+          ><button class="primary" type="submit">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

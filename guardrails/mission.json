@@ -1,0 +1,9 @@
+{
+ "version":"3.0",
+ "allowed":["inventory","dependencies","recall","plan","rehearse","verify","draft","precheck","compare"],
+ "operators":["assess","recall","plan","override","test","transfer","verify","compare","probe","evaluate","brief"],
+ "reviewers":["approve","reject","expire","correct","reset"],
+ "required_scope":"clinical-message-contract",
+ "sandbox_seconds":4,
+ "max_context_bytes":2600
+}

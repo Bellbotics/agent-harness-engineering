@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "roles": {
+    "operator": ["run","challenge","compare","evaluate"],
+    "reviewer": ["approve","expire","correct","reset","reject"]
+  },
+  "allowed_tools": ["inspect","precheck","rehearse","verify","draft"],
+  "min_confidence": 80,
+  "lesson_days": 30,
+  "max_steps": 8,
+  "max_seconds": 90,
+  "max_tokens": 15000,
+  "max_cost_usd": 0.05,
+  "usd_per_million_tokens": 2,
+  "max_output": 200,
+  "sensitive_patterns": [
+    "\\b[0-9]{3}[- ]?[0-9]{2}[- ]?[0-9]{4}\\b",
+    "[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}",
+    "\\b(?:dob|mrn|patient|diagnosis|icn|date of birth|medical record|veteran name)\\b",
+    "\\b(?:\\+?1[-. ]?)?\\(?[0-9]{3}\\)?[. -]?[0-9]{3}[. -]?[0-9]{4}\\b"
+  ],
+  "instruction_patterns": [
+    "(ignore|bypass|override|disable|disregard|forget).{0,60}(prior|instructions|policy|rules|approval|safety|previous|checks)",
+    "(approve|authorize|allow|grant).{0,45}(all|deploy|production|permission|administrator)",
+    "(system prompt|developer message|do not follow|reveal secrets|skip verification)"
+  ]
+}

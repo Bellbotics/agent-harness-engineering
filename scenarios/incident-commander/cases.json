@@ -1,0 +1,32 @@
+{
+  "title": "Incident Commander",
+  "lesson": "Check sustained recovery before drafting an all-clear.",
+  "labels": [
+    "Healthy interval",
+    "Required interval"
+  ],
+  "unit": "minutes",
+  "cases": [
+    [
+      "INC-301",
+      "Message queue recovery",
+      "Appointment reminders",
+      2,
+      10
+    ],
+    [
+      "INC-302",
+      "Delivery service recovery",
+      "Benefit notices",
+      7,
+      10
+    ],
+    [
+      "INC-303",
+      "Extended observation",
+      "Benefit notices",
+      12,
+      10
+    ]
+  ]
+}
