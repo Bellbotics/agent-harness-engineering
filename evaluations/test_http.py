@@ -2,13 +2,13 @@
 
 import http.client
 import json
+import socket
+import tempfile
 import threading
 import unittest
 from unittest.mock import patch
 
 import guardian
-from harness.engine import SCOPES, Harness
-from memory.store import Store
 
 
 class QuietHandler(guardian.Handler):
@@ -18,20 +18,42 @@ class QuietHandler(guardian.Handler):
 
 class ServerTests(unittest.TestCase):
     def setUp(self):
-        self.server = guardian.HTTPServer(("127.0.0.1", 0), QuietHandler)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.server = guardian.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
         self.port = self.server.server_port
         self.config = patch.multiple(
-            guardian, create=True, HOST=f"127.0.0.1:{self.port}", PIN="fixture", apps={}
+            guardian,
+            create=True,
+            HOST=f"127.0.0.1:{self.port}",
+            PIN="fixture",
+            DATABASE=self.tmp.name + "/demo.sqlite",
         )
         self.config.start()
         self.thread = threading.Thread(target=self.serve, daemon=True)
         self.thread.start()
 
     def serve(self):
-        store = Store(":memory:")
-        guardian.apps.update({s: Harness(store, s) for s in SCOPES})
         self.server.serve_forever(poll_interval=0.02)
-        store.db.close()
+
+    def test_idle_browser_connection_does_not_block_lab(self):
+        with socket.create_connection(("127.0.0.1", self.port), timeout=2):
+            for path in [
+                "/",
+                "/lab",
+                "/app.js",
+                "/style.css",
+                "/change-guardian/state",
+                "/mission/state",
+            ]:
+                client = http.client.HTTPConnection("127.0.0.1", self.port, timeout=2)
+                try:
+                    client.request("GET", path)
+                    response = client.getresponse()
+                    self.assertEqual(response.status, 200, path)
+                    self.assertTrue(response.read())
+                finally:
+                    client.close()
 
     def tearDown(self):
         self.server.shutdown()
